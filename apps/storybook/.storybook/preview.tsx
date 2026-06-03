@@ -1,21 +1,44 @@
-import type { Preview } from '@storybook/react-vite'
+import React from 'react'
+import type { Preview, Decorator } from '@storybook/react-vite'
+import { ThemeProvider } from '@darack/ui-core'
+import '@darack/ui-core/styles'
+
+const withTheme: Decorator = (Story, context) => (
+  <ThemeProvider defaultTheme={context.globals['theme'] ?? 'light'}>
+    <div style={{ padding: '1.5rem' }}>
+      <Story />
+    </div>
+  </ThemeProvider>
+)
 
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Global theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark',  title: 'Dark',  icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: {
+    theme: 'light',
+  },
+  decorators: [withTheme],
   parameters: {
     controls: {
       matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+        color: /(background|color)$/i,
+        date:  /Date$/i,
       },
     },
-
-    a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: 'todo'
-    }
+    a11y: { test: 'todo' },
   },
-};
+}
 
-export default preview;
+export default preview

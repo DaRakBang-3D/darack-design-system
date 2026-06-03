@@ -1,5 +1,6 @@
-// Components
-export { Button, buttonVariants } from './components/ui/button'
+// Components — exports from custom/ (re-exports shadcn + any overrides)
+// New components added via `npm run add` are automatically included.
+export * from './custom'
 
 // Theme
 export { ThemeProvider, ThemeContext } from './providers/ThemeProvider'
